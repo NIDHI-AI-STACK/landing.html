@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChronoNAD+ | CellStart</title>
+    <style>
+        /* --- Brand Colors & Fonts --- */
+        :root {
+            /* Fonts (Simulated due to no CDN/network) */
+            --header-font: 'Montserrat', sans-serif; /* Simulating Cabin/Poppins */
+            --body-font: 'Lato', sans-serif;        /* Simulating Source Sans Pro */
+            /* Brand Colors */
+            --header-color: #002f5c; /* Dark Blue */
+            --body-color: #0057a6;   /* Medium Blue */
+            --background-light: #f7f7f7;
+            --background-dark: #ffffff;
+            --accent-green: #2ecc71; /* Highlighting element */
+        }
+
+        body {
+            font-family: var(--body-font);
+            color: var(--body-color);
+            line-height: 1.6;
+            margin: 0;
+            background-color: var(--background-light);
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--header-font);
+            color: var(--header-color);
+            margin-top: 0;
+            line-height: 1.2;
+        }
+
+        /* Marketing Header Font: Poppins SemiBold / Bold (simulated with Montserrat 600/700) */
+        h1 { font-weight: 700; font-size: 2.8em; }
+        h2 { font-weight: 700; font-size: 2.2em; }
+        h3 { font-weight: 600; font-size: 1.6em; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* --- Navigation Bar --- */
+        .header-nav {
+            background-color: var(--header-color);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            font-family: var(--header-font);
+            font-weight: 700;
+            font-size: 1.5em;
+            color: white;
+            text-decoration: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-green);
+        }
+
+        /* Mobile adjustments for nav */
+        @media (max-width: 600px) {
+            .header-nav {
+                flex-direction: column;
+                padding: 15px;
+            }
+            .nav-links {
+                margin-top: 10px;
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .nav-links a {
+                margin: 5px 10px;
+                font-size: 0.9em;
+            }
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            background-color: var(--background-dark);
+            text-align: center;
+            padding: 100px 20px;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 5px solid var(--body-color);
+            /* Added depth element */
+            background-image: radial-gradient(circle at 50% 10%, #dbe9ff 0%, var(--background-dark) 80%);
+            background-size: 100% 1000px;
+            background-attachment: fixed; /* Simple parallax simulation */
+        }
+        
+        .hero h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-subtext {
+            font-size: 1.3em;
+            margin-bottom: 40px;
+            color: var(--body-color);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent-green);
+            color: white;
+            padding: 15px 35px;
+            border-radius: 50px; /* More modern, pill shape */
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(46, 204, 113, 0.4);
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-button:hover {
+            background-color: #27ae60;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(46, 204, 113, 0.6);
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 350px;
+            height: auto;
+            margin-top: 60px;
+            animation: product-float 5s ease-in-out infinite;
+            position: relative;
+            z-index: 1;
+        }
+        
+        @keyframes product-float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0); }
+        }
+
+        /* Sleek Bottle SVG (Placeholder for a premium look) */
+        .bottle-svg {
+            display: block;
+            margin: 0 auto;
+            width: 100%;
+            max-width: 250px;
+            height: auto;
+        }
+
+        /* --- Custom Section 1: Cellular Fuel (Infographic/Content Idea) --- */
+        .cellular-fuel {
+            padding: 80px 20px;
+            text-align: center;
+            background-color: var(--background-dark); 
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.05); /* Soft shadow */
+        }
+
+        .fuel-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .fuel-card {
+            background-color: var(--background-light); /* Lighter card background */
+            padding: 30px;
+            border-radius: 12px;
+            border-top: 5px solid var(--body-color);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .fuel-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .fuel-icon {
+            margin: 0 auto 15px;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            background-color: var(--body-color);
+            color: white;
+        }
+        
+        /* --- Custom Section 2: 1.7x Advantage (Interactive Chart) --- */
+        .advantage-section {
+            padding: 80px 20px;
+            text-align: center;
+            background-color: var(--background-light); /* Lighter background for contrast */
+        }
+
+        .advantage-visual {
+            background-color: var(--background-dark);
+            padding: 30px 20px 50px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            width: 100%;
+            max-width: 650px;
+            margin: 40px auto 0;
+            border: 1px solid #eee;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 250px;
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-end;
+            gap: 20px;
+            padding: 0 40px;
+        }
+        
+        .bar-wrapper {
+            position: relative;
+            width: 45%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        .bar {
+            width: 80%;
+            border-top-left-radius: 5px;
+            border-top-right-radius: 5px;
+            transition: height 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Smooth animation */
+            height: 0; /* Initial state for animation */
+        }
+        
+        .bar-label-bottom {
+            position: absolute;
+            bottom: -30px;
+            font-size: 0.9em;
+            font-weight: 600;
+            color: var(--header-color);
+        }
+
+        .bar-label-value {
+            position: absolute;
+            top: 0; 
+            font-size: 1.1em;
+            font-weight: 700;
+            color: var(--header-color);
+            opacity: 0;
+            transition: opacity 0.5s ease 1.5s;
+        }
+
+        .bar.nad { background-color: var(--body-color); }
+        .bar.resveratrol { background-color: var(--accent-green); }
+
+        .source {
+            font-style: italic;
+            font-size: 0.85em;
+            color: #777;
+            margin-top: 40px;
+            text-align: left;
+        }
+
+        /* --- Custom Section 3: Authentic Lifestyle Gallery --- */
+        .lifestyle-section {
+            padding: 80px 20px;
+            text-align: center;
+            background-color: var(--background-dark);
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.05); /* Soft shadow */
+        }
+
+        .photography-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .photo-placeholder {
+            width: 100%;
+            height: 350px;
+            background-color: #eee;
+            border-radius: 10px;
+            background-size: cover;
+            background-position: center;
+            overflow: hidden;
+            position: relative;
+            border: 5px solid var(--body-color);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+        
+        .photo-placeholder:hover {
+            transform: scale(0.98);
+            border-color: var(--accent-green);
+        }
+
+        .photo-placeholder p {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 10px;
+            background: rgba(0, 47, 92, 0.8);
+            color: white;
+            font-size: 0.9em;
+            font-weight: 600;
+            margin: 0;
+        }
+        
+        /* --- Media Queries for Responsiveness --- */
+        @media (min-width: 768px) {
+            h1 { font-size: 4em; }
+            h2 { font-size: 2.8em; }
+            .hero-content { max-width: 80%; margin: 0 auto; }
+        }
+
+        /* --- Custom SVG Images (Base64 data URIs) simulating photo styles --- */
+
+        /* 1. Luxury/Premium - High contrast, focused, deep color (Simulated Close-up Portrait) */
+        .img-luxury {
+            background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgMzUwIj4KICA8ZGVmcz4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iZzEiIGN4PSI1MCUiIGN5PSI1MCUiIHI9IjYwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMwMDI2NDgiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMDEwYTIxIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNTAwIiBoZWlnaHQ9IjM1MCIgZmlsbD0idXJsKCNnMSkiIC8+CiAgPHBhdGggZD0iTTI1MCA0MjBjLTk0IDAtMTcwLTExMC0xNzAtMjEwdjExMGgyMjBWMTQwYzAgMTAwLTgwIDIxMC0xNTAgMjEwWiIgb3BhY2l0eT0iMC42IiBmaWxsPSIjREREREREIi8+CiAgPHBhdGggZD0iTTI1MCAzNDBoLTUwYy0yMCAwLTcwLTUwLTcwLTkwczEwLTcwIDcwLTcwYzYwIDAgNzUgMTEwIDgwIDk1eiIgZmlsbD0iIzU1NSIvPgogIDxjaXJjbGUgY3g9IjI1MCIgY3k9IjE5MCIgcj0iNjAiIGZpbGw9IiM3Nzc3NzcifS8+CiAgPHRleHQgeD0iMjUwIiB5PSIxODAiIGZvbnQtZmFtaWx5PSJ2YXIoLS1oZWFkZXItZm9udCkiIGZvbnQtc2l6ZT0iMjgiIGZpbGw9IiNmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSI3MDAiPjEuWFg8L3RleHQ+CiAgPHRleHQgeD0iMjUwIiB5PSIyMTAiIGZvbnQtZmFtaWx5PSJ2YXIoLS1oZWFkZXItZm9udCkiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IiMyZWNjNzEiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjQyTFBMLyBUYTU8L3RleHQ+Cjwvc3ZnPg==');
+        }
+
+        /* 2. Bold, Playful “Wellness With Attitude” - Bright, high energy, contrasting text overlay (Simulated Active/Geometric) */
+        .img-playful {
+            background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgMzUwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZzIiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjZmZjNmMzIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzAwNzdERiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8cmVjdCB3aWR0aD0iNTAwIiBoZWlnaHQ9IjM1MCIgZmlsbD0idXJsKCNnMikiIC8+CiAgPHJlY3QgeD0iNTAlIiB5PSIwIiB3aWR0aD0iMjUwIiBoZWlnaHQ9IjM1MCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC45Ii8+CiAgPHBhdGggZD0iTTQyMCAxNTAgQzQyMCA4MCAzODAgMjAgMzUwIDIwTDQwMCAyMjBaIiBmaWxsPSIjMDA1N2E2Ii8+CiAgPHRleHQgeD0iMTMwIiB5PSIxNzAiIGZvbnQtZmFtaWx5PSJ2YXIoLS1oZWFkZXItZm9udCkiIGZvbnQtc2l6ZT0iNTAiIGZpbGw9IiMwMDJmNWMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHJvdGF0ZT0iLTMwIj5CT0xEPC90ZXh0PgogIDx0ZXh0IHg9IjMyMCIgeT0iMjQwIiBmb250LWZhbWlseT0idmFyKC0taGVhZGVyLWZvbnQpIiBmb250LXNpemU9IjQwIiBmaWxsPSIjMjZjY2MxIiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0iZW5kIj4KV0VMTkVTUwogIDwvdGV4dD4KICA8dGV4dCB4PSI0MzAiIHk9IjMwMCIgZm9udC1mYW1pbHk9InZhcigtLWJvZHktZm9udCkiIGZvbnQtc2l6ZT0iMjAiIGZpbGw9IiMwMDJmNWMiIHRleHQtYW5jaG9yPSJlbmQiPgp3aXRoIGF0dGl0dWRlCjwvdGV4dD4KPC9zdmc+');
+        }
+
+        /* 3. Authentic & Inclusive Lifestyle - Diverse, softer lighting, relatable setting (Simulated Group Shot) */
+        .img-authentic {
+             background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgMzUwIj4KICA8cmVjdCB3aWR0aD0iNTAwIiBoZWlnaHQ9IjM1MCIgZmlsbD0iI2U1ZjRlMSIgLz4KICA8cGF0aCBkPSJNMCAzNTBWMjUwYzAtNjAtNjAtNjAtNjAtNjBzNjAgMCA2MCA2MGwwIDEwMGgyODBWMjUwYzAtNjAtNjAtNjAtNjAtNjBzLTYwIDAtNjAgNjBsMCAxMDBoLTEzMCIgc3Ryb2tlPSIjMDA1N2E2IiBzdHJva2Utd2lkdGg9IjgiIGZpbGw9Im5vbmUiLz4KICA8Y2lyY2xlIGN4PSIzMDAiIGN5PSI3MCIgcj0iNDAiIGZpbGw9IiMwMDJmNWMiLz4KICA8Y2lyY2xlIGN4PSIxMDAiIGN5PSIxMDAiIHI9IjUwIiBmaWxsPSIjMDA1N2E2Ii8+CjxwYXRoIGQ9Ik00NTkgMzk5SDE1YzAuMjQtLjcgMy42Ni04LjI4IDguNjYtMTguMjggNS0xMCAxNC00MS42OSAxNC03MS42OSAwLTMwLTYuNjctNjQuNzUtMTguMzktOTIuNDYtMTIuNDUtMjcuNjItMjkuMjUtMzIuNjItNDcuMjUtMzIuNjItMTguMTItLjExLTM1Ljg3IDUtNDguMTIgMjEuNzUtMTIuMjQgMTYuNzQtMTguMjQgNDMuNzQtMTguMjQgNzQuNzVWMzUwSDQ1OVoiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlPSIjMDAyZjVjIiBmaWxsPSIjZTA3MzI5Ii8+CjxwYXRoIGQ9Ik00MjUgMzk5SDE1YzAuMjQtLjcgMy42Ni04LjI4IDguNjYtMTguMjggNS0xMCAxNC00MS42OSAxNC03MS42OSAwLTMwLTYuNjctNjQuNzUtMTguMzktOTIuNDYtMTIuNDUtMjcuNjItMjkuMjUtMzIuNjItNDcuMjUtMzIuNjItMTguMTItLjExLTM1Ljg3IDUtNDguMTIgMjEuNzUtMTIuMjQgMTYuNzQtMTguMjQgNDMuNzQtMTguMjQgNzQuNzVWMzUwSDQ1OVoiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlPSIjMDA1N2E2IiBmaWxsPSIjZmZjNmMzIi8+CjxwYXRoIGQ9Ik0xMDAgMjk5aDEwMGMwLTIwLTIwLTQ1LTMwLTQ1cy0zMCAyNS00MCAyNWwwIDIwLSg0MCAtMjApeyBjb250ZW50IHAwZW50IGhhcyBiZWVuIHJlZGFjdGVkLiAgfVpNIjM0MCAyNTBIMjQxYTI1IDM1IDAgMCAwLTI1IDM1VjMzMEgyNzBaIiBmaWxsPSIjMzMzIi8+Cjwvc3ZnPg==');
+        }
+    </style>
+</head>
+<body>
+    <!-- Header/Navigation Bar -->
+    <header class="header-nav">
+        <a href="#" class="logo">CellStart</a>
+        <nav class="nav-links">
+            <a href="#advantages">The Advantage</a>
+            <a href="#cellular-fuel">Cellular Fuel</a>
+            <a href="#lifestyle">Lifestyle</a>
+            <a href="#" class="cta-button" style="padding: 8px 15px; font-size: 0.9em; margin-left: 30px;">Shop Now</a>
+        </nav>
+    </header>
+
+    <!-- Hero Banner Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Unlock Your Potential with ChronoNAD+</h1>
+            <p class="hero-subtext">Restore your cellular energy and vitality. Our once-daily supplement is the key to a more vibrant life that lies in your cells.</p>
+            <a href="#advantages" class="cta-button">Discover The Formula</a>
+            
+            <!-- Sleek Product Bottle SVG (Embedded Image Asset) -->
+            <svg class="bottle-svg hero-image" viewBox="0 0 250 500" xmlns="http://www.w3.org/2000/svg">
+                <!-- Bottle Body (White/Light) -->
+                <rect x="50" y="100" width="150" height="350" rx="20" fill="#ffffff" stroke="#ddd" stroke-width="2"/>
+                <!-- Cap (Dark Blue) -->
+                <rect x="75" y="50" width="100" height="50" rx="10" fill="var(--header-color)"/>
+                <rect x="90" y="45" width="70" height="5" rx="2" fill="#333"/>
+                <!-- Label (Body Blue) -->
+                <rect x="60" y="200" width="130" height="120" rx="8" fill="var(--body-color)"/>
+                <!-- Label Text (White) -->
+                <text x="125" y="250" font-family="var(--header-font)" font-size="20" fill="white" text-anchor="middle" font-weight="700">CELLSTART</text>
+                <text x="125" y="280" font-family="var(--body-font)" font-size="15" fill="#2ecc71" text-anchor="middle" font-weight="600">ChronoNAD+</text>
+                <text x="125" y="300" font-family="var(--body-font)" font-size="12" fill="white" text-anchor="middle">Once Daily Supplement</text>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Custom Section 1: Cellular Fuel (Why is NAD+? Content Ideas) -->
+    <section id="cellular-fuel" class="cellular-fuel">
+        <div class="container">
+            <h2>Why is NAD+? Your Cellular Fuel</h2>
+            <div class="fuel-grid">
+                <!-- Card 1: Energy Production -->
+                <div class="fuel-card">
+                    <div class="fuel-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8l11-12h-9l1-8z"/></svg>
+                    </div>
+                    <h3>Energy Production</h3>
+                    <p class="text-sm" style="color: #555;">NAD+ is a key driver of metabolism, helping your body turn food into usable energy for every cell.</p>
+                </div>
+                <!-- Card 2: DNA Repair -->
+                <div class="fuel-card">
+                    <div class="fuel-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 4h.01"/><path d="M12 20h.01"/><path d="M16 8h.01"/><path d="M8 16h.01"/><path d="M8 8h.01"/><path d="M16 16h.01"/></svg>
+                    </div>
+                    <h3>DNA Repair</h3>
+                    <p class="text-sm" style="color: #555;">It helps power your body's natural processes to fix damaged DNA and keep your cells healthy.</p>
+                </div>
+                <!-- Card 3: Cellular Defense -->
+                <div class="fuel-card">
+                    <div class="fuel-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <h3>Cellular Defense</h3>
+                    <p class="text-sm" style="color: #555;">NAD+ activates important "longevity genes" that help your body fight off stress and maintain overall wellness.</p>
+                </div>
+            </div>
+            <p class="source container" style="text-align: center; margin-top: 30px;">
+                <span style="color: var(--header-color); font-weight: 600;">Source:</span> <span style="color: #777;">Infographic inspired by content from Covarrubias et al., Nature Reviews Molecular Cell Biology, 2021 (Mockup Citation)</span>
+            </p>
+        </div>
+    </section>
+
+    <!-- Custom Section 2: 1.7x Advantage (Interactive Chart) -->
+    <section id="advantages" class="advantage-section">
+        <div class="container">
+            <h2>The Synergistic Advantage</h2>
+            <div class="advantage-visual">
+                <h3>Boost NAD+ Levels: 1.7x Higher with Resveratrol</h3>
+                <div class="chart-container">
+                    <!-- Bar 1: NAD+ Alone -->
+                    <div class="bar-wrapper">
+                        <div class="bar nad" data-height="50%"></div>
+                        <span class="bar-label-value nad-value">0%</span>
+                        <span class="bar-label-bottom">NAD+ Alone</span>
+                    </div>
+                    <!-- Bar 2: ChronoNAD+ (NAD+ with Resveratrol) -->
+                    <div class="bar-wrapper">
+                        <div class="bar resveratrol" data-height="85%"></div>
+                        <span class="bar-label-value resveratrol-value">0%</span>
+                        <span class="bar-label-bottom">ChronoNAD+</span>
+                    </div>
+                </div>
+                <p class="source">
+                    <span style="color: var(--header-color); font-weight: 600;">The 1.7x Advantage:</span> <span style="color: #777;">Research shows that combining NAD+ with Resveratrol can boost NAD+ levels in key tissues up to 1.7x higher than using NAD+ alone. (Mockup Citation)</span>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Custom Section 3: Authentic Lifestyle Gallery -->
+    <section id="lifestyle" class="lifestyle-section">
+        <div class="container">
+            <h2>Wellness with Attitude: Authentic & Inclusive</h2>
+            <p style="color: #555; max-width: 700px; margin: 20px auto 40px;">Authentic influencer-style photography is central. We show real users and diverse 'brand ambassadors' in relatable situations to signal everyone can partake in longevity and wellness to build trust.</p>
+            <div class="photography-grid">
+                <!-- Photo 1: Luxury/Premium Style (Simulated) -->
+                <div class="photo-placeholder img-luxury">
+                    <img src="lifestyle shopping.jpg" alt="Luxury Style"  alt="Luxury Shopping"
+       style="max-width:100%; height:auto; display:block;">
+                    <p>1. Luxury/Premium: Elevating your daily longevity journey.</p>
+                    </div>
+                    
+                 <!-- Photo 2: Bold, Playful Style (Simulated) -->
+                <div class="photo-placeholder img-playful">
+                    <img src="lifestyle.jpg" alt="Bold Playful"  alt="Bold Playful"
+       style="max-width:100%; height:auto; display:block;">
+                    <p>2. Bold, Playful: We got the science, so you can get busy.</p>
+                </div>
+                 <!-- Photo 3: Authentic & Inclusive Style(Simulated) -->
+                <div class="photo-placeholder img-authentic">
+                    <img src="authentic.jpg" alt="Authentic & Inclusive" style="max-width:100%; height:auto; display:block;">
+                    <p>3. Authentic & Inclusive: Longevity is for everyone. Join the movement.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (Simple) -->
+    <footer style="padding: 30px; text-align: center; background-color: var(--header-color); color: white; font-size: 0.85em;">
+        <div class="container">
+            <p>&copy; 2024 CellStart. All rights reserved. | <a href="#" style="color: #ccc;">Privacy Policy</a></p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const chartContainer = document.querySelector('.advantage-section .chart-container');
+            const bars = chartContainer.querySelectorAll('.bar');
+            
+            // Function to animate bars and values
+            const animateBars = (entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        bars.forEach(bar => {
+                            const targetHeight = bar.getAttribute('data-height');
+                            bar.style.height = targetHeight;
+                            
+                            // Animate value labels
+                            const valueLabel = bar.closest('.bar-wrapper').querySelector('.bar-label-value');
+                            let targetValue = 0;
+                            let barColor = '';
+                            if (bar.classList.contains('nad')) {
+                                targetValue = 50; // Mock % increase for visual
+                                barColor = 'var(--body-color)';
+                            } else if (bar.classList.contains('resveratrol')) {
+                                targetValue = 85; // Mock % increase for visual (1.7x higher)
+                                barColor = 'var(--accent-green)';
+                            }
+
+                            valueLabel.style.color = barColor;
+                            
+                            // Calculate top position dynamically based on targetHeight (percentage)
+                            // We need to convert 85% to 15% from top (100% - 85%) and account for chart padding
+                            const topPosition = (100 - parseFloat(targetHeight)) + '%';
+                            valueLabel.style.top = topPosition;
+                            
+                            valueLabel.style.opacity = 1;
+
+                            // Simple number counting animation
+                            const duration = 1500;
+                            const startTime = performance.now();
+
+                            function step(currentTime) {
+                                const elapsed = currentTime - startTime;
+                                const progress = Math.min(elapsed / duration, 1);
+                                const currentValue = Math.floor(progress * targetValue);
+
+                                valueLabel.textContent = currentValue + '%';
+
+                                if (progress < 1) {
+                                    requestAnimationFrame(step);
+                                }
+                            }
+                            requestAnimationFrame(step);
+                        });
+                        observer.unobserve(entry.target);
+                    }
+                });
+            };
+
+            // Adjusted threshold to ensure chart animation starts reliably
+            const observer = new IntersectionObserver(animateBars, { threshold: 0.5 }); 
+            observer.observe(chartContainer);
+        });
+    </script>
+
+</body>
+</html>
